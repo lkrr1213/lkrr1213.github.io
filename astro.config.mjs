@@ -6,7 +6,7 @@ export default defineConfig({
   base: '/',
   output: 'static',
   trailingSlash: 'always',
-  integrations: [sitemap()],
+  integrations: [sitemap({ filter: (page) => ['/', '/en/'].includes(new URL(page).pathname) })],
   i18n: {
     defaultLocale: 'zh',
     locales: ['zh', 'en'],

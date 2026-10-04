@@ -1,0 +1,23 @@
+---
+import { render } from 'astro:content';
+import InlineContent from './InlineContent.astro';
+import type { Post } from '../lib/content';
+import type { Lang } from '../lib/site';
+interface Props { post: Post; lang: Lang }
+const { post, lang } = Astro.props;
+const { Content } = await render(post);
+const zh = lang === 'zh';
+---
+<details class="post-entry content-entry" id={`post-${post.data.slug}`} name="posts">
+  <summary class="entry-summary">
+    <div class="entry-overview">
+      <time class="entry-period" datetime={post.data.publishedAt}>{post.data.publishedAt}</time>
+      <h3>{post.data.title}</h3>
+      <p>{post.data.summary}</p>
+      <ul class="tag-list" aria-label={zh ? '标签' : 'Tags'}>{post.data.tags.map((tag) => <li>{tag}</li>)}</ul>
+      <span class="entry-action"><span class="when-closed">{zh ? '展开阅读全文' : 'Read the article here'}</span><span class="when-open">{zh ? '收起文章' : 'Collapse article'}</span></span>
+    </div>
+    <span class="entry-toggle" aria-hidden="true"></span>
+  </summary>
+  <div class="entry-body"><InlineContent prefix={`post-${post.data.slug}`}><Content /></InlineContent></div>
+</details>

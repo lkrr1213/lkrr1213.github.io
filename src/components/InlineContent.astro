@@ -1,0 +1,11 @@
+---
+interface Props { prefix: string }
+const { prefix } = Astro.props;
+const rendered = await Astro.slots.render('default');
+// Markdown entries share a page, so their heading anchors need distinct IDs.
+const html = rendered
+  .replace(/\bid="([^"]+)"/g, (_, id) => `id="${prefix}-${id}"`)
+  .replace(/\bhref="#([^"]+)"/g, (_, id) => `href="#${prefix}-${id}"`)
+  .replace(/<(\/?)h([1-6])(\s|>)/g, (_, closing, level, end) => `<${closing}h${Math.min(Number(level) + 2, 6)}${end}`);
+---
+<div class="prose" set:html={html} />

@@ -1,10 +1,8 @@
 ---
 import { publishedEntries } from '../../lib/content';
-import PostDetail from '../../components/PostDetail.astro';
 export async function getStaticPaths() {
   const entries = await publishedEntries('posts');
-  return entries.filter((entry) => entry.data.lang === 'zh').map((post) => ({ params: { slug: post.data.slug }, props: { post, hasTranslation: entries.some((other) => other.data.lang === 'en' && other.data.slug === post.data.slug) } }));
+  return entries.filter((entry) => entry.data.lang === 'zh').map((entry) => ({ params: { slug: entry.data.slug } }));
 }
-const { post, hasTranslation } = Astro.props;
+return Astro.redirect('/#post-' + Astro.params.slug, 301);
 ---
-<PostDetail lang="zh" post={post} hasTranslation={hasTranslation} />

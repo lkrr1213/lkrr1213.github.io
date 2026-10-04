@@ -1,0 +1,27 @@
+---
+import { render } from 'astro:content';
+import InlineContent from './InlineContent.astro';
+import type { Project } from '../lib/content';
+import type { Lang } from '../lib/site';
+interface Props { project: Project; lang: Lang }
+const { project, lang } = Astro.props;
+const { Content } = await render(project);
+const zh = lang === 'zh';
+---
+<details class="project-entry content-entry" id={`project-${project.data.slug}`} name="projects">
+  <summary class="entry-summary">
+    <span class="entry-number" aria-hidden="true">{String(project.data.order).padStart(2, '0')}</span>
+    <div class="entry-overview">
+      <span class="entry-period">{project.data.period}</span>
+      <h3>{project.data.title}</h3>
+      <p>{project.data.summary}</p>
+      <ul class="tag-list" aria-label={zh ? '技术关键词' : 'Technologies'}>{project.data.tags.map((tag) => <li>{tag}</li>)}</ul>
+      <span class="entry-action"><span class="when-closed">{zh ? '展开项目详情' : 'Explore this project'}</span><span class="when-open">{zh ? '收起项目详情' : 'Collapse project details'}</span></span>
+    </div>
+    <span class="entry-toggle" aria-hidden="true"></span>
+  </summary>
+  <div class="entry-body">
+    <p class="entry-role">{project.data.role}</p>
+    <InlineContent prefix={`project-${project.data.slug}`}><Content /></InlineContent>
+  </div>
+</details>
