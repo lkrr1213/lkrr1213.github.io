@@ -1,27 +1,28 @@
 ---
-title: Financial Q&A Agent and Report Automation
-summary: Contributing to a bank-facing Q&A workflow, financial knowledge base, and standardized report generation.
+title: "Financial agents and automated review reports"
+summary: "I developed a chapter-by-chapter workflow for generating banking review reports and contributed to intent recognition and knowledge retrieval for enterprise agents."
 slug: financial-agent
 lang: en
-period: Jan–Jun 2026
-role: Agent development intern · 北京中科金财科技股份有限公司
-tags: [Agent, Vector retrieval, Python, Prompt engineering]
-order: 2
+period: "Jan–Jun 2026"
+role: "Development intern · Beijing Zhongke Jincai Technology Co., Ltd."
+tags: ["Enterprise agents","Report generation","Knowledge graphs"]
+order: 9
 featured: false
 draft: false
 ---
+
 ## Background
 
-As an Agent development intern at 北京中科金财科技股份有限公司, I contributed to a Q&A Agent workflow for bank clients and to a financial knowledge base.
+The banking workflows covered both question answering and long review reports assembled from source documents.
 
-## My role and contribution
+## My contribution
 
-I worked on intent recognition, vector retrieval, multi-turn conversation, and compliance checks. My tasks included data cleaning, text chunking, vector indexing, and retrieval strategy tuning. I also adjusted prompts to improve responses in the financial domain.
+I helped optimize intent recognition and response consistency for financial queries. For reporting, I split long documents into chapter-level tasks.
 
-## Approach and implementation
+## Method
 
-For report automation, I took part in connecting multiple data sources, extracting key information, generating structured content, and checking document formats. Python was used to produce standardized documents.
+The reporting workflow parses source documents, extracts relevant information, generates chapter content, and assembles the final report.
 
 ## Outcome
 
-I contributed to Q&A and report generation workflows for knowledge retrieval and document production in a financial setting.
+I also contributed to early work on a banking ontology, organizing financial concepts and their relationships to support structured knowledge retrieval.

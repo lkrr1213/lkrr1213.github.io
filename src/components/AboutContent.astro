@@ -1,22 +1,82 @@
 ---
-import { copy, type Lang } from '../lib/site';
+import { copy, path, type Lang } from '../lib/site';
 interface Props { lang: Lang }
 const { lang } = Astro.props;
 const t = copy[lang];
 const zh = lang === 'zh';
-const experience = zh ? [
-  { period: '2026.07—2026.09', name: '北京移动设计院', role: '系统开发实习', body: '开发软件审批材料审核工具，处理跨表字段映射、一致性校验与疑点展示。', slug: 'document-review' },
-  { period: '2026.01—2026.06', name: '北京中科金财科技股份有限公司', role: 'Agent 研发实习', body: '参与金融问答 Agent、知识库建设与报告自动化，承担数据处理和工作流优化任务。', slug: 'financial-agent' },
-  { period: '2023.12—2025.09', name: '北京伟开赛德科技发展有限公司', role: '北京工业大学产学研实习', body: '完善智慧教育网站，集成前端人体分割、背景处理和 AI 互动功能。', slug: 'panoramic-education' },
+const projectBase = Astro.url.pathname === path(lang, 'home') ? '' : path(lang, 'home');
+const experience = [
+  {
+    period: zh ? '2026.07—2026.09' : 'Jul–Sep 2026',
+    name: zh ? '中国移动通信集团设计院有限公司' : 'China Mobile Group Design Institute Co., Ltd.',
+    role: zh ? '软件开发实习生' : 'Software development intern',
+    body: zh ? '开发离线审核工具，帮助评审人员在 COSMIC 和 NESMA 估算表中核对工作量并定位异常单元格。' : 'Built an offline tool for reviewing COSMIC and NESMA effort estimates and tracing findings to individual spreadsheet cells.',
+    slug: 'document-review',
+  },
+  {
+    period: zh ? '2026.01—2026.06' : 'Jan–Jun 2026',
+    name: zh ? '北京中科金财科技股份有限公司' : 'Beijing Zhongke Jincai Technology Co., Ltd.',
+    role: zh ? '开发实习生' : 'Development intern',
+    body: zh ? '参与银行业务智能体和金融知识检索开发，将长篇审核报告的生成拆解为章节任务。' : 'Worked on banking agents and structured knowledge retrieval. Developed a workflow that generates and assembles review reports chapter by chapter.',
+    slug: 'financial-agent',
+  },
+];
+const skills = zh ? [
+  ['软件与嵌入式开发', 'C、C++、Java、Python、FPGA、嵌入式 Linux、Qt'],
+  ['机器学习与数据', '机器学习、深度学习、知识图谱、生物医学信号分析'],
+  ['传感与仿真', '光电传感、组织光学建模、数字滤波'],
 ] : [
-  { period: 'Jul–Sep 2026', name: '北京移动设计院', role: 'Systems development intern', body: 'Developed a software approval review tool for cross-sheet field mapping, consistency checks, and issue displays.', slug: 'document-review' },
-  { period: 'Jan–Jun 2026', name: '北京中科金财科技股份有限公司', role: 'Agent development intern', body: 'Contributed to a financial Q&A Agent, knowledge base, and report automation through data processing and workflow improvements.', slug: 'financial-agent' },
-  { period: 'Dec 2023–Sep 2025', name: '北京伟开赛德科技发展有限公司', role: 'University–industry intern', body: 'Improved an education website with browser-based human segmentation, background processing, and AI interaction.', slug: 'panoramic-education' },
+  ['Software and embedded systems', 'C, C++, Java, Python, FPGA, embedded Linux, Qt'],
+  ['Machine learning and data', 'Machine learning, deep learning, knowledge graphs, biomedical signal analysis'],
+  ['Sensing and simulation', 'Optoelectronic sensing, tissue optics modeling, digital filtering'],
 ];
 ---
-  <div class="about-content">
-    <section class="about-section" aria-labelledby="education-title"><h3 id="education-title">{t.education}</h3><div class="about-section-body"><div class="timeline-item"><div class="timeline-date">{zh ? '2023.09—至今' : 'Sep 2023–present'}</div><div><h4>{zh ? '北京工业大学' : 'Beijing University of Technology'}</h4><p>{zh ? '计算机及樊恭烋荣誉学院 · 物联网工程本科' : '计算机及樊恭烋荣誉学院 · Undergraduate in Internet of Things Engineering'}</p></div></div></div></section>
-    <section class="about-section" aria-labelledby="experience-title"><h3 id="experience-title">{t.experience}</h3><div class="about-section-body timeline">{experience.map((item) => <div class="timeline-item"><div class="timeline-date">{item.period}</div><div><h4>{item.name}</h4><p class="timeline-role">{item.role}</p><p>{item.body}</p><a class="text-link" href={'#project-' + item.slug}>{t.seeProject} <span aria-hidden="true">→</span></a></div></div>)}</div></section>
-    <section class="about-section" aria-labelledby="skills-title"><h3 id="skills-title">{t.skills}</h3><div class="about-section-body skill-groups"><div><h4>{zh ? '编程与系统' : 'Programming and systems'}</h4><p>C/C++ · Python · Java · SQL · Verilog</p></div><div><h4>{zh ? '应用与数据' : 'Applications and data'}</h4><p>{zh ? 'Agent · 数据处理 · React · PyQt5 · AI 开发工具' : 'Agent workflows · Data processing · React · PyQt5 · AI development tools'}</p></div></div></section>
-    <section class="about-section" aria-labelledby="community-title"><h3 id="community-title">{t.community}</h3><div class="about-section-body timeline"><div class="timeline-item"><div class="timeline-date">{zh ? '2025.03—2025.12' : 'Mar–Dec 2025'}</div><div><h4>{zh ? '北京工业大学零刻软研社 · 副社长' : 'Vice president · 北京工业大学零刻软研社'}</h4><p>{zh ? '负责社团日常运营、技术学习体系建设与团队管理。' : 'Responsible for day-to-day operations, the technical learning structure, and team management.'}</p></div></div><div class="timeline-item"><div class="timeline-date">{zh ? '2025.07—2025.08' : 'Jul–Aug 2025'}</div><div><h4>{zh ? '牛津、剑桥暑期科研课程' : 'Oxford and Cambridge summer research courses'}</h4><p>{zh ? '团队主题为 Using AI-Native Systems to Address Poverty。我参与道路视频监控系统管理网站，获得优秀项目毕业成员。' : 'Our team worked on “Using AI-Native Systems to Address Poverty.” I contributed to a road video monitoring system management website and received an outstanding project graduate member recognition.'}</p></div></div></div></section>
+<div class="about-content">
+  <section class="about-section" aria-labelledby="education-title">
+    <h3 id="education-title">{t.education}</h3>
+    <div class="about-section-body timeline">
+      <div class="timeline-item">
+        <div class="timeline-date">{zh ? '2023.09 起' : 'Since Sep 2023'}</div>
+        <div>
+          <h4>{zh ? '北京工业大学' : 'Beijing University of Technology'}</h4>
+          <p class="timeline-role">{zh ? '物联网工程本科 · 预计 2027 年 6 月毕业' : 'B.Eng. in Internet of Things Engineering · Expected June 2027'}</p>
+          <p>{zh ? '计算机学院、樊恭烋荣誉学院。入选当届 2,200 名工科新生中的 40 人荣誉班。' : 'College of Computer Science and Fan Gongxiu Honors College. Selected for an honors cohort of 40 from 2,200 incoming engineering students.'}</p>
+          <p>{zh ? 'GPA 3.6/4.0 · 优秀学生干部奖学金' : 'GPA 3.6/4.0 · Outstanding Student Leader Scholarship'}</p>
+        </div>
+      </div>
+    </div>
+  </section>
+  <section class="about-section" aria-labelledby="experience-title">
+    <h3 id="experience-title">{t.experience}</h3>
+    <div class="about-section-body timeline">
+      {experience.map((item) => (
+        <div class="timeline-item">
+          <div class="timeline-date">{item.period}</div>
+          <div>
+            <h4>{item.name}</h4>
+            <p class="timeline-role">{item.role}</p>
+            <p>{item.body}</p>
+            <a class="text-link" href={projectBase + '#project-' + item.slug}>{t.seeProject} <span aria-hidden="true">→</span></a>
+          </div>
+        </div>
+      ))}
+    </div>
+  </section>
+  <section class="about-section" aria-labelledby="skills-title">
+    <h3 id="skills-title">{t.skills}</h3>
+    <div class="about-section-body skill-groups">
+      {skills.map(([name, detail]) => <div><h4>{name}</h4><p>{detail}</p></div>)}
+    </div>
+  </section>
+  <section class="about-section" aria-labelledby="copyrights-title">
+    <h3 id="copyrights-title">{zh ? '软件著作权' : 'Software copyrights'}</h3>
+    <div class="about-section-body">
+      <ul class="copyright-list">
+        <li>{zh ? '基于 TensorFlow 在 360 度全景视频中进行人物分割系统 V1.0' : 'TensorFlow-Based Human Segmentation System in 360° Panoramic Video V1.0'}</li>
+        <li>{zh ? '全景课程 AI 教师模拟互动平台 V1.0' : 'AI Teacher Simulation Interaction Platform for Panoramic Course V1.0'}</li>
+        <li>{zh ? '脑机接口疲劳与疾病状态检测软件 V1.0' : 'Brain-Computer Interface Fatigue and Disease State Detection Software V1.0'}</li>
+      </ul>
+    </div>
+  </section>
+    <section class="about-section" aria-labelledby="community-title"><h3 id="community-title">{t.community}</h3><div class="about-section-body timeline"><div class="timeline-item"><div class="timeline-date">{zh ? '2025.03—2025.12' : 'Mar–Dec 2025'}</div><div><h4>{zh ? '北京工业大学零刻软研社 · 副社长' : 'Vice president · Lingke Software Club, Beijing University of Technology'}</h4><p>{zh ? '负责社团日常运营、技术学习体系建设与团队管理。' : 'Responsible for day-to-day operations, the technical learning structure, and team management.'}</p></div></div><div class="timeline-item"><div class="timeline-date">{zh ? '2025.07—2025.08' : 'Jul–Aug 2025'}</div><div><h4>{zh ? '牛津、剑桥暑期科研课程' : 'Oxford and Cambridge summer research courses'}</h4><p>{zh ? '团队主题为 Using AI-Native Systems to Address Poverty。我参与道路视频监控系统管理网站，获得优秀项目毕业成员。' : 'Our team worked on “Using AI-Native Systems to Address Poverty.” I contributed to a road video monitoring system management website and received an outstanding project graduate member recognition.'}</p></div></div></div></section>
   </div>

@@ -1,0 +1,51 @@
+---
+import { type Lang } from '../lib/site';
+
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const zh = lang === 'zh';
+const papers = [
+  {
+    title: 'Mapping at First Sense: A Lightweight Neural Network-Based Indoor Structures Prediction Method for Robot Autonomous Exploration',
+    status: zh ? '已发表 · 第三作者' : 'Published · Third author',
+    venue: 'IJCNN 2025',
+    project: 'robot-exploration',
+    url: 'https://doi.org/10.1109/IJCNN64981.2025.11227558',
+    link: zh ? 'IEEE 论文' : 'IEEE paper',
+  },
+  {
+    title: 'Architecture-Aware Explanation Auditing for Industrial Visual Inspection',
+    status: zh ? '已接收 · 第三作者' : 'Accepted · Third author',
+    venue: 'CICAI 2026',
+    project: 'visual-inspection',
+    url: 'https://arxiv.org/abs/2605.14255',
+    link: zh ? 'arXiv 预印本' : 'arXiv preprint',
+  },
+  {
+    title: 'A Human-Governed Learner Digital Twin for Panoramic Remote and Hybrid Education: A Framework with Knowledge-Tracing Benchmark Evidence',
+    status: zh ? '审稿中 · 共同第一作者' : 'Under review · Co-first author',
+    project: 'panoramic-education',
+  },
+  {
+    title: 'PrivDocs: Measuring Inferential Privacy Leakage from Personal Document Collections',
+    status: zh ? '已投稿 · 第四作者' : 'Submitted · Fourth author',
+    venue: 'AAAI 2027',
+    project: 'multi-agent-research',
+  },
+];
+---
+<section id="publications" class="section paper-section" aria-labelledby="publications-title">
+  <div class="section-heading"><h2 id="publications-title">{zh ? '论文与稿件' : 'Papers and manuscripts'}</h2></div>
+  <ul class="paper-list">
+    {papers.map((paper) => (
+      <li>
+        <p class="paper-status">{paper.status}{paper.venue && ` · ${paper.venue}`}</p>
+        <h3 lang="en">{paper.title}</h3>
+        <div class="paper-links">
+          {paper.url && <a href={paper.url}>{paper.link} <span aria-hidden="true">↗</span></a>}
+          <a href={'#project-' + paper.project}>{zh ? '我的项目贡献' : 'My contribution'} <span aria-hidden="true">↓</span></a>
+        </div>
+      </li>
+    ))}
+  </ul>
+</section>

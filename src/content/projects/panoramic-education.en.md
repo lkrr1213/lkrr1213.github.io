@@ -1,27 +1,28 @@
 ---
-title: AI Interaction in Panoramic Education
-summary: Integrating TensorFlow.js and BodyPix into an education website for browser-based AI interaction.
+title: "Panoramic education and learner digital twins"
+summary: "I developed interactive tools for 360° lessons and studied when a learner model has enough evidence to recommend that a teacher intervene."
 slug: panoramic-education
 lang: en
-period: Dec 2023–Sep 2025
-role: University–industry intern · 北京伟开赛德科技发展有限公司
-tags: [TensorFlow.js, BodyPix, Web]
-order: 6
-featured: false
+period: "Dec 2023–present"
+role: "Platform developer and manuscript co-first author · Advisor: Prof. Guangsheng Wang, BJUT"
+tags: ["Knowledge tracing","OULAD","TensorFlow.js"]
+order: 3
+featured: true
 draft: false
 ---
+
 ## Background
 
-During a Beijing University of Technology university–industry internship at 北京伟开赛德科技发展有限公司, I helped improve a smart education website.
+The project began with a web platform for panoramic lessons. The research then asked how to use learning histories to flag students who may need support while leaving intervention decisions to teachers.
 
-## My role and contribution
+## My contribution
 
-I integrated TensorFlow.js and BodyPix to implement browser-based human segmentation, background processing, and AI interaction for panoramic courses.
+I developed the Next.js, React, and TypeScript platform with 360° video playback, browser-based human segmentation using BodyPix and TensorFlow.js, and a teaching assistant powered by Baidu UNIT.
 
-## Approach and implementation
+## Method
 
-The site processes segmentation and background effects in the browser and incorporates the interaction into course pages.
+I proposed a learner digital twin that combines knowledge tracing, confidence estimation, and selective prediction. The model can defer uncertain recommendations to a teacher.
 
 ## Outcome
 
-The project resulted in two software copyright registrations: 《基于 TensorFlow 在 360 度全景视频中进行人物分割系统 V1.0》 and 《全景课程 AI 教师模拟互动平台 V1.0》.
+In an early-risk study on OULAD, I evaluated 27,538 student–module–presentation records across 10 grouped splits. The study achieved an AUROC of 0.763. The manuscript is under review, and I share first authorship. The platform also produced two software copyrights for panoramic video segmentation and interactive teaching.

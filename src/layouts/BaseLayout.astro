@@ -40,7 +40,7 @@ const sectionHref = (id: string) => `${currentPath === path(lang, 'home') ? '' :
           {translationPath ? <a href={translationPath} lang={lang === 'zh' ? 'en' : 'zh-CN'}>{t.language} <span aria-hidden="true">↗</span></a> : <span>{t.missingLanguage}</span>}
         </div>
         <nav class="primary-nav" aria-label={lang === 'zh' ? '主导航' : 'Main navigation'}>
-          {(['home', 'projects', 'blog', 'about'] as const).map((item) => <a href={sectionHref(item)} aria-current={section === item ? 'location' : undefined}>{t.nav[item]}</a>)}
+          {(['home', 'publications', 'projects', 'blog', 'about'] as const).map((item) => <a href={sectionHref(item)} aria-current={section === item ? 'location' : undefined}>{t.nav[item]}</a>)}
           <a href={sectionHref('contact')}>{t.contact}</a>
         </nav>
       </div>

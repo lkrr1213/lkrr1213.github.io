@@ -1,27 +1,28 @@
 ---
-title: Multi-Agent Research on Personality Trait Inference
-summary: Building a Claude-based collaborative workflow for research on personality traits inferred from consumption data.
+title: "PrivDocs and privacy inference across personal documents"
+summary: "I helped build a multimodal dataset and evaluated how combining ordinary records can reveal personal attributes that no single document states."
 slug: multi-agent-research
 lang: en
-period: Mar 2026–present
-role: Research project participant
-tags: [Multi-Agent, Claude, Dataset design]
-order: 3
-featured: true
+period: "Jun–Oct 2025"
+role: "Dataset and evaluation contributor · Advisor: Dr. Kun Wang, Nanyang Technological University"
+tags: ["Multimodal evaluation","Privacy","Dataset design"]
+order: 6
+featured: false
 draft: false
 ---
+
 ## Background
 
-I participate in a research project using computing resources provided by Nanyang Technological University. The project studies MBTI personality trait inference from everyday consumption data.
+PrivDocs studies how much a model can infer about a person when it sees several everyday documents together.
 
-## My role and contribution
+## My contribution
 
-I built a collaborative multi-agent workflow with Claude and designed multidimensional dataset standards across six consumption scenarios. I am responsible for collecting, cleaning, and standardizing data from multiple sources.
+I co-designed online surveys, collected images of consumption records and self-reported labels for 13 attributes, and helped clean, annotate, and check the resulting dataset.
 
-## Approach and implementation
+## Method
 
-The workflow coordinates agents across research tasks, while the dataset standards bring information from different sources and scenarios into a consistent form.
+I aligned predictions from vision-language models, language models, and multi-agent pipelines with ground truth and analyzed errors by attribute.
 
 ## Outcome
 
-Two related papers have been submitted to AAAI. Their status is submitted.
+I contributed the dataset and evaluation analysis as fourth author on the PrivDocs manuscript submitted to AAAI 2027.

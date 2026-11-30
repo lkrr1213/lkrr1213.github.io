@@ -1,27 +1,28 @@
 ---
-title: EEG Analysis and State Detection Software
-summary: Analyzing EEG signals, reproducing prediction methods, and integrating an algorithm with a PyQt5 interface.
+title: "EEG-based fatigue detection"
+summary: "I built a PyQt5 application that takes EEG data through preprocessing, model training, fatigue prediction, and performance visualization."
 slug: eeg-analysis
 lang: en
-period: Feb–Dec 2025
-role: Core team member
-tags: [Python, EEG, PyQt5]
-order: 5
+period: "May 2024–Feb 2025"
+role: "Spark Fund key project · Advisor: Prof. Lijuan Duan, BJUT"
+tags: ["EEG","SEED-VIG","PyQt5"]
+order: 7
 featured: false
 draft: false
 ---
+
 ## Background
 
-Our team analyzed EEG signals using an existing dataset and developed state detection software. As a core member, I worked on method selection and software implementation.
+We used the SEED-VIG dataset to study how patterns in brain activity change with fatigue.
 
-## My role and contribution
+## My contribution
 
-I read relevant papers, reproduced prediction methods, tuned parameters, compared approaches, and selected an integration approach suited to the team's dataset.
+I processed recordings from 17 channels with a Butterworth band-pass filter, extracted features across five frequency bands, and applied min–max normalization for training.
 
-## Approach and implementation
+## Method
 
-I built a PyQt5 interface for parameter configuration and visual analysis, integrating it with the prediction algorithm into a complete software application.
+I contributed to a hybrid classifier combining an LSTM, lightweight SqueezeNet, and channel and spatial attention. I integrated preprocessing, training, prediction, and visualization in a PyQt5 interface.
 
 ## Outcome
 
-The project resulted in one software copyright registration.
+The project resulted in a software copyright for the Brain-Computer Interface Fatigue and Disease State Detection Software V1.0.

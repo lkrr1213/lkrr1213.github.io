@@ -1,27 +1,28 @@
 ---
-title: Software Approval Document Review Tool
-summary: Combining cross-sheet field checks with LLM-assisted semantic review to locate issues and trace them to source material.
+title: "Offline review of software effort estimates"
+summary: "I built a standalone browser tool that helps reviewers trace inconsistencies in COSMIC and NESMA estimation spreadsheets to the cells that caused them."
 slug: document-review
 lang: en
-period: Jul–Sep 2026
-role: Systems development intern · 北京移动设计院
-tags: [React, LLM, Rule-based validation]
-order: 1
-featured: true
+period: "Jul–Sep 2026"
+role: "Software development intern · China Mobile Group Design Institute Co., Ltd."
+tags: ["React","SheetJS","Web Workers"]
+order: 8
+featured: false
 draft: false
 ---
+
 ## Background
 
-During a systems development internship at 北京移动设计院, I worked on a tool for reviewing software approval materials. The team's work included software approval and system architecture design.
+Reviewers check software effort estimates across several linked worksheets. A missing key, duplicate record, or inconsistent formula can affect the final estimate.
 
-## My role and contribution
+## My contribution
 
-I developed checks that map fields across three types of review materials and test their consistency. The tool identifies missing, repeated, and conflicting information and points reviewers to the relevant cells. I used React to build file import, issue summaries, and difference views.
+I built the React application and used SheetJS and Web Workers to parse XLSX, XLS, and CSV files in the background. The standalone HTML application runs fully offline.
 
-## Approach and implementation
+## Method
 
-Rule-based checks work alongside LLM-assisted semantic review. Each flagged issue includes its type, supporting excerpt, and source location so a person can verify it.
+I implemented checks for data types, required fields, duplicates, formulas, and cross-sheet consistency. Business keys match records across sheets so reviewers can trace each finding to a cell.
 
 ## Outcome
 
-The work produced a review tool with traceable issue displays for the approval process.
+Reviewers can record feedback against a finding and export the results as CSV or JSON.
