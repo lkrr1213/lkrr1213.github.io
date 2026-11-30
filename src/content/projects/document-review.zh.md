@@ -17,7 +17,7 @@ draft: false
 
 ## 我的贡献
 
-我用 React 实现审核界面，通过 SheetJS 和 Web Workers 在后台解析 XLSX、XLS 和 CSV。应用以独立 HTML 文件运行，可在离线环境完成审核。
+我用 React 实现审核界面，通过 SheetJS 0.20.3 和 Web Workers 在后台解析 XLSX、XLS 和 CSV。应用以独立 HTML 文件运行，可在离线环境完成审核。
 
 ## 实现方法
 

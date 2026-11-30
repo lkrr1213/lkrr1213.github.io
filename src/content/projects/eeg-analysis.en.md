@@ -25,4 +25,4 @@ I contributed to a hybrid classifier combining an LSTM, lightweight SqueezeNet, 
 
 ## Outcome
 
-The project resulted in a software copyright for the Brain-Computer Interface Fatigue and Disease State Detection Software V1.0.
+On the SEED-VIG test data, our fatigue classifier achieved 85% accuracy and an F1 score of 0.83. The project resulted in a software copyright for the Brain-Computer Interface Fatigue and Disease State Detection Software V1.0.

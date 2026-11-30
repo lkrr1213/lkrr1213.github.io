@@ -17,7 +17,7 @@ Reviewers check software effort estimates across several linked worksheets. A mi
 
 ## My contribution
 
-I built the React application and used SheetJS and Web Workers to parse XLSX, XLS, and CSV files in the background. The standalone HTML application runs fully offline.
+I built the React application and used SheetJS 0.20.3 and Web Workers to parse XLSX, XLS, and CSV files in the background. The standalone HTML application runs fully offline.
 
 ## Method
 

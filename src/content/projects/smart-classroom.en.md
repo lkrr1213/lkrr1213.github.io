@@ -26,3 +26,5 @@ I implemented the ZigBee router–coordinator link over UART, validating frame l
 ## Outcome
 
 I separated acquisition, rendering, and SQLite operations across processes and threads, implemented transactional database migration, and tested the complete path on hardware.
+
+During board integration, I diagnosed and fixed an LCD display failure, a touchscreen coordinate offset, and packet loss on the wireless link.
